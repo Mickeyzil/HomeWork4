@@ -44,13 +44,20 @@ ChocolateSupplier& ChocolateSupplier::operator=(const ChocolateSupplier& other)
 ChocolateSupplier::~ChocolateSupplier()
 {
     delete[] this->SupplierName;
+    this->SupplierName = nullptr;
 }
 
 void ChocolateSupplier::setChocolateName(const char* newName)
 {
+    if(newName == nullptr)
+    {
+        std::cout << "Can not replace the name, saves the original name" << std::endl;
+        return;
+    }
     if(this->SupplierName != nullptr)
     {
         delete[] this->SupplierName;
+        this->SupplierName = nullptr;
     }
     this->SupplierName = new char[strlen(newName)+1];
     if(this->SupplierName == nullptr)
@@ -70,8 +77,8 @@ void ChocolateSupplier::supplyChocolate()
 {
     if(this->SupplierName == nullptr)
     {
-        std::cout << "the chocolate supplier is now supplying chocolate! 🍫" << std::endl;
+        std::cout << "the chocolate supplier is now supplying chocolate!" << std::endl;
         return;
     }
-    std::cout << this->SupplierName << " is now supplying chocolate! 🍫" << std::endl;
+    std::cout << this->SupplierName << " is now supplying chocolate!" << std::endl;
 }
