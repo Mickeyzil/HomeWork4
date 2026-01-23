@@ -9,6 +9,8 @@ protected:
     char* SupplierName;
 public:
     ChocolateSupplier(const char* supplierName);
+    ChocolateSupplier(const ChocolateSupplier& other);
+    ChocolateSupplier& operator=(const ChocolateSupplier& other);
     ~ChocolateSupplier();
     const char* getChocolateName() const;
     void setChocolateName(const char* newName);

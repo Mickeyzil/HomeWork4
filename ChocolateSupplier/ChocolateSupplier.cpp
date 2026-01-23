@@ -2,13 +2,43 @@
 
 ChocolateSupplier::ChocolateSupplier(const char* supplierName)
 {
+    if(supplierName == nullptr)
+    {
+        std::cout << "The chocolate supplier has no name" << std::endl;
+        return;
+    }
     this->SupplierName = new char[strlen(supplierName)+1];
-    if(this->SupplierName == nullptr || supplierName == nullptr)
+    if(this->SupplierName == nullptr)
     {
         std::cout << "The chocolate supplier has no name" << std::endl;
         return;
     }
     strcpy(this->SupplierName, supplierName);
+}
+
+ChocolateSupplier::ChocolateSupplier(const ChocolateSupplier& other) : SupplierName(nullptr)
+{
+    if (other.SupplierName) 
+    {
+        this->SupplierName = new char[strlen(other.SupplierName)+1];
+        strcpy(SupplierName, other.SupplierName);
+    }
+}
+
+ChocolateSupplier& ChocolateSupplier::operator=(const ChocolateSupplier& other)
+{
+    if (this == &other) 
+        return *this;
+
+    delete[] this->SupplierName;
+    this->SupplierName = nullptr;
+
+    if (other.SupplierName) 
+    {
+        this->SupplierName = new char[strlen(other.SupplierName) + 1];
+        strcpy(this->SupplierName, other.SupplierName);
+    }
+    return *this;
 }
 
 ChocolateSupplier::~ChocolateSupplier()
