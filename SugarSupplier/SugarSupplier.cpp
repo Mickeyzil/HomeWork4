@@ -4,59 +4,87 @@ SugarSupplier::SugarSupplier(const char* supplierName)
 {
     if(supplierName == nullptr)
     {
-        std::cout << "The suger supplier has no name" << std::endl;
-        this->SugerMaker = nullptr;
+        //std::cout << "The sugar supplier has no name" << std::endl;
+        this->SugarMaker = nullptr;
         return;
     }
-    this->SugerMaker = new char[strlen(supplierName)+1];
-    if(this->SugerMaker == nullptr)
+    this->SugarMaker = new char[strlen(supplierName)+1];
+    /*if(this->SugarMaker == nullptr)
     {
-        std::cout << "The suger supplier has no name" << std::endl;
+        //std::cout << "The sugar supplier has no name" << std::endl;
         return;
-    }
-    strcpy(this->SugerMaker, supplierName);
+    }*/
+    strcpy(this->SugarMaker, supplierName);
 }
 
-SugarSupplier::SugarSupplier(const SugarSupplier& other) : SugerMaker(nullptr)
+SugarSupplier::SugarSupplier(const SugarSupplier& other) : SugarMaker(nullptr)
 {
-    if(other.SugerMaker == nullptr)
+    if(other.SugarMaker == nullptr)
     {
-        std::cout << "can not coping the new name, keeping the original name" << std::endl;
+        //std::cout << "can not coping the new name, keeping the original name" << std::endl;
         return;
     }
+    this->SugarMaker = new char[strlen(other.SugarMaker)+1];
+    strcpy(this->SugarMaker, other.SugarMaker);
 }
 
 SugarSupplier::~SugarSupplier()
 {
-    delete[] this->SugerMaker;
+    delete[] this->SugarMaker;
+    this->SugarMaker = nullptr;
+}
+
+SugarSupplier& SugarSupplier::operator=(const SugarSupplier& other)
+{
+    if (this == &other)
+        return *this;
+
+    delete[] this->SugarMaker;
+
+    if (other.SugarMaker == nullptr)
+    {
+        this->SugarMaker = nullptr;
+        return *this;
+    }
+
+    SugarMaker = new char[strlen(other.SugarMaker) + 1];
+    strcpy(this->SugarMaker, other.SugarMaker);
+
+    return *this;
 }
 
 void SugarSupplier::setSugarName(const char* newName)
 {
-    if(this->SugerMaker != nullptr)
+    if(newName == nullptr)
     {
-        delete[] this->SugerMaker;
-    }
-    this->SugerMaker = new char[strlen(newName)+1];
-    if(this->SugerMaker == nullptr)
-    {
-        std::cout << "The suger supplier has empty name" << std::endl;
+        std::cout << "There is no new name to set, keeping the original name" << std::endl;
         return;
     }
-    strcpy(this->SugerMaker, newName);
+    if(this->SugarMaker != nullptr)
+    {
+        delete[] this->SugarMaker;
+        this->SugarMaker = nullptr;
+    }
+    this->SugarMaker = new char[strlen(newName)+1];
+    /*if(this->SugarMaker == nullptr)
+    {
+        std::cout << "The sugar supplier has empty name" << std::endl;
+        return;
+    }*/
+    strcpy(this->SugarMaker, newName);
 }
 
 const char* SugarSupplier::getSugarName() const
 {
-    return this->SugerMaker;
+    return this->SugarMaker;
 }
 
 void SugarSupplier::supplySugar()
 {
-    if(this->SugerMaker == nullptr)
+    if(this->SugarMaker == nullptr)
     {
-        std::cout << "the suger supplier is now supplying sugar! 🍬" << std::endl;
+        //std::cout << "the sugar supplier is now supplying sugar!" << std::endl;
         return;
     }
-    std::cout << this->SugerMaker << " is now supplying sugar! 🍬" << std::endl;
+    std::cout << this->SugarMaker << " is now supplying sugar!" << std::endl;
 }
