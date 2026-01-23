@@ -5,6 +5,7 @@ ChocolateSupplier::ChocolateSupplier(const char* supplierName)
     if(supplierName == nullptr)
     {
         std::cout << "The chocolate supplier has no name" << std::endl;
+        this->SupplierName = nullptr;
         return;
     }
     this->SupplierName = new char[strlen(supplierName)+1];
