@@ -6,7 +6,7 @@
 class ChocolateSupplier
 {
 protected:
-    char* SupplierName;
+    char* ChocolateMaker;
 public:
     ChocolateSupplier(const char* supplierName);
     ChocolateSupplier(const ChocolateSupplier& other);

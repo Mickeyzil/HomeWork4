@@ -5,24 +5,24 @@ ChocolateSupplier::ChocolateSupplier(const char* supplierName)
     if(supplierName == nullptr)
     {
       //  std::cout << "The chocolate supplier has no name" << std::endl;
-        this->SupplierName = nullptr;
+        this->ChocolateMaker = nullptr;
         return;
     }
-    this->SupplierName = new char[strlen(supplierName)+1];
+    this->ChocolateMaker = new char[strlen(supplierName)+1];
     /*if(this->SupplierName == nullptr)
     {
         std::cout << "The chocolate supplier has no name" << std::endl;
         return;
     }*/
-    strcpy(this->SupplierName, supplierName);
+    strcpy(this->ChocolateMaker, supplierName);
 }
 
-ChocolateSupplier::ChocolateSupplier(const ChocolateSupplier& other) : SupplierName(nullptr)
+ChocolateSupplier::ChocolateSupplier(const ChocolateSupplier& other) : ChocolateMaker(nullptr)
 {
-    if (other.SupplierName) 
+    if (other.ChocolateMaker) 
     {
-        this->SupplierName = new char[strlen(other.SupplierName)+1];
-        strcpy(SupplierName, other.SupplierName);
+        this->ChocolateMaker = new char[strlen(other.ChocolateMaker)+1];
+        strcpy(this->ChocolateMaker, other.ChocolateMaker);
     }
 }
 
@@ -31,21 +31,21 @@ ChocolateSupplier& ChocolateSupplier::operator=(const ChocolateSupplier& other)
     if (this == &other) 
         return *this;
 
-    delete[] this->SupplierName;
-    this->SupplierName = nullptr;
+    delete[] this->ChocolateMaker;
+    this->ChocolateMaker = nullptr;
 
-    if (other.SupplierName) 
+    if (other.ChocolateMaker) 
     {
-        this->SupplierName = new char[strlen(other.SupplierName) + 1];
-        strcpy(this->SupplierName, other.SupplierName);
+        this->ChocolateMaker = new char[strlen(other.ChocolateMaker) + 1];
+        strcpy(this->ChocolateMaker, other.ChocolateMaker);
     }
     return *this;
 }
 
 ChocolateSupplier::~ChocolateSupplier()
 {
-    delete[] this->SupplierName;
-    this->SupplierName = nullptr;
+    delete[] this->ChocolateMaker;
+    this->ChocolateMaker = nullptr;
 }
 
 void ChocolateSupplier::setChocolateName(const char* newName)
@@ -55,31 +55,31 @@ void ChocolateSupplier::setChocolateName(const char* newName)
         std::cout << "Can not replace the name, saves the original name" << std::endl;
         return;
     }
-    if(this->SupplierName != nullptr)
+    if(this->ChocolateMaker != nullptr)
     {
-        delete[] this->SupplierName;
-        this->SupplierName = nullptr;
+        delete[] this->ChocolateMaker;
+        this->ChocolateMaker = nullptr;
     }
-    this->SupplierName = new char[strlen(newName)+1];
+    this->ChocolateMaker = new char[strlen(newName)+1];
     /*if(this->SupplierName == nullptr)
     {
         std::cout << "The chocolate supplier has empty name" << std::endl;
         return;
     }*/
-    strcpy(this->SupplierName, newName);
+    strcpy(this->ChocolateMaker, newName);
 }
 
 const char* ChocolateSupplier::getChocolateName() const
 {
-    return this->SupplierName;
+    return this->ChocolateMaker;
 }
 
 void ChocolateSupplier::supplyChocolate()
 {
-    if(this->SupplierName == nullptr)
+    if(this->ChocolateMaker == nullptr)
     {
        // std::cout << "the chocolate supplier is now supplying chocolate!" << std::endl;
         return;
     }
-    std::cout << this->SupplierName << " is now supplying chocolate!" << std::endl;
+    std::cout << this->ChocolateMaker << " is now supplying chocolate!" << std::endl;
 }
