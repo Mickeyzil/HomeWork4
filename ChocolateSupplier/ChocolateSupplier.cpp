@@ -4,16 +4,16 @@ ChocolateSupplier::ChocolateSupplier(const char* supplierName)
 {
     if(supplierName == nullptr)
     {
-        std::cout << "The chocolate supplier has no name" << std::endl;
+      //  std::cout << "The chocolate supplier has no name" << std::endl;
         this->SupplierName = nullptr;
         return;
     }
     this->SupplierName = new char[strlen(supplierName)+1];
-    if(this->SupplierName == nullptr)
+    /*if(this->SupplierName == nullptr)
     {
         std::cout << "The chocolate supplier has no name" << std::endl;
         return;
-    }
+    }*/
     strcpy(this->SupplierName, supplierName);
 }
 
@@ -61,11 +61,11 @@ void ChocolateSupplier::setChocolateName(const char* newName)
         this->SupplierName = nullptr;
     }
     this->SupplierName = new char[strlen(newName)+1];
-    if(this->SupplierName == nullptr)
+    /*if(this->SupplierName == nullptr)
     {
         std::cout << "The chocolate supplier has empty name" << std::endl;
         return;
-    }
+    }*/
     strcpy(this->SupplierName, newName);
 }
 
@@ -78,7 +78,7 @@ void ChocolateSupplier::supplyChocolate()
 {
     if(this->SupplierName == nullptr)
     {
-        std::cout << "the chocolate supplier is now supplying chocolate!" << std::endl;
+       // std::cout << "the chocolate supplier is now supplying chocolate!" << std::endl;
         return;
     }
     std::cout << this->SupplierName << " is now supplying chocolate!" << std::endl;
