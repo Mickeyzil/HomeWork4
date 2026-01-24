@@ -1,10 +1,6 @@
 #include <iostream>
 #include "CandyBox/CandyBox.hpp"
 #include "CandyMaker/CandyMaker.hpp"
-#include "SugarSupplier/SugarSupplier.hpp"
-#include "ChocolateSupplier/ChocolateSupplier.hpp"
-
-
 int main()
 {
       
@@ -20,4 +16,5 @@ box.addItem("MintChoco");
 box.displayItems();
 box.removeItem(1);
 box.displayItems();
+return 0;
 }
