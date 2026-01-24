@@ -15,4 +15,7 @@ public:
     const char* getSugarName() const;
     void setSugarName(const char* newName);
     void supplySugar();
+   
+
 };
+std::ostream& operator<<(std::ostream& os, const SugarSupplier& s);

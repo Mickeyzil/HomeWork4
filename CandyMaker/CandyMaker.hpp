@@ -1,6 +1,6 @@
 #pragma once
-#include "SugarSupplier.hpp"
-#include "ChocolateSupplier.hpp"
+#include "../SugarSupplier/SugarSupplier.hpp"
+#include "../ChocolateSupplier/ChocolateSupplier.hpp"
 
 class CandyMaker : public SugarSupplier, public ChocolateSupplier
 {
@@ -11,3 +11,4 @@ public:
     ~CandyMaker();
     void makeCandy(const char* candyName);
 };
+std::ostream& operator<<(std::ostream& os, const CandyMaker& s);

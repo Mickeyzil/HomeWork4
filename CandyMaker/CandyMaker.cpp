@@ -23,3 +23,8 @@ void CandyMaker::makeCandy(const char* candyName)
     std::cout << "Using sugar from " << sugar  << " and chocolate from " << choc 
     << " to create " << candyName << "!" << std::endl;
 }
+std::ostream& operator<<(std::ostream& os, const CandyMaker& s) 
+{
+    os << "Candy Maker: " << s.getSugarName() << ", " << s.getChocolateName();
+    return os;
+}

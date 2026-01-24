@@ -88,3 +88,9 @@ void SugarSupplier::supplySugar()
     }
     std::cout << this->SugarMaker << " is now supplying sugar!" << std::endl;
 }
+
+std::ostream& operator<<(std::ostream& os, const SugarSupplier& s) 
+{
+    os << "Sugar Supplier: " << s.getSugarName();
+    return os;
+}

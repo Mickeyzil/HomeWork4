@@ -16,3 +16,4 @@ public:
     void setChocolateName(const char* newName);
     void supplyChocolate();
 };
+std::ostream& operator<<(std::ostream& os, const ChocolateSupplier& s);
